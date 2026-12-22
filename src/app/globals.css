@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* Soften heavy (700/800) font weights from @tensorpass/aiconnect-react/styles.css
+   to match DocuMate's calmer Linear/Vercel typographic hierarchy. */
+.aic-title,
+.aic-step-title,
+.aic-head-title,
+.aic-intro,
+.aic-note-title,
+.aic-web-title,
+.aic-plan-title,
+.aic-plan-name,
+.aic-invite-title,
+.aic-about-title,
+.aic-answer .aic-answer-heading {
+  font-weight: 600;
+}
+
+.aic-button,
+.aic-primary,
+.aic-connect-button,
+.aic-web-button,
+.aic-launcher,
+.aic-stop,
+.aic-text-button,
+.aic-link,
+.aic-menu-label,
+.aic-menu-item[aria-checked="true"],
+.aic-web-separator,
+.aic-account-name b,
+.aic-tool-label,
+.aic-tool-failed,
+.aic-tool-approved,
+.aic-approval-title,
+.aic-approval-action,
+.aic-chip-name,
+.aic-drop,
+.aic-plan-price,
+.aic-answer a,
+.aic-answer th,
+.aic-answer :is(strong, b) {
+  font-weight: 500;
+}
+
+/* Match DocuMate body scale inside chat bubbles and the docs reader */
+.documate-markdown .aic-answer {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.documate-markdown .aic-answer .aic-answer-heading {
+  font-size: 0.95rem;
+}
+
+.documate-markdown .aic-code pre {
+  font-size: 0.8125rem;
+}
+
+/* Subtle scrollbars matching active theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d8 transparent;
+}
+
+html.dark * {
+  scrollbar-color: #27272a transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #d4d4d8;
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #a1a1aa;
+}
+
+html.dark *::-webkit-scrollbar-thumb {
+  background-color: #27272a;
+}
+
+html.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: #3f3f46;
+}
