@@ -4,9 +4,9 @@ A modern SaaS-style AI documentation assistant built with **Next.js (App Router)
 
 Visitors connect their own AI account (ChatGPT, Claude, Gemini, OpenRouter, or the TensorPass plan) through **TensorPass AI Connect**, ask questions about the sample **PulseCloud API** documentation, and watch the assistant invoke real, read-only MCP documentation tools over Streamable HTTP — with **$0 server-side LLM inference cost and zero API keys stored on the backend**.
 
-> **Live Demo:** _Add your Vercel URL here after deployment (e.g. `https://documate.vercel.app`)_
+> **Live Demo:** [documate-two-ashen.vercel.app](https://documate-two-ashen.vercel.app/)
 >
-> **Screenshots / Demo GIF:** _Add a screenshot or GIF showing a connected AI account + expanded `search_docs` / `get_document` tool chips._
+> **Repository:** [github.com/ranjan-vaidya/Documate](https://github.com/ranjan-vaidya/Documate)
 
 ---
 
@@ -14,7 +14,7 @@ Visitors connect their own AI account (ChatGPT, Claude, Gemini, OpenRouter, or t
 
 Built for the **TensorPass Solutions Engineer** application to demonstrate real-world integration of:
 
-- **`@tensorpass/aiconnect`** & **`@tensorpass/aiconnect-react`** (`v0.1.26`) — `AiConnect`, `AiConnectProvider`, `useAiConnect`, `ConnectButton`, `useAiChat`, `McpToolSource`, and `finishSignIn` (`/callback`).
+- **`@tensorpass/aiconnect`** & **`@tensorpass/aiconnect-react`** (`v0.1.26`) — `AiConnect`, `AiConnectProvider`, `useAiConnect`, `ConnectButton`, `useAiChat`, `<AnswerText>` (`@tensorpass/aiconnect-react/parts`), `McpToolSource`, and `finishSignIn` (`/callback`).
 - **Real MCP Streamable HTTP server** (`/api/mcp`) built with `@modelcontextprotocol/sdk` (`WebStandardStreamableHTTPServerTransport`) in stateless mode for Vercel serverless deployment.
 - **No fake responses or fake states** — every connection pill, refusal code, streaming answer, and tool invocation reflects the real SDK state.
 
@@ -28,6 +28,7 @@ Built for the **TensorPass Solutions Engineer** application to demonstrate real-
   - Displays real SDK connection states (`checking`, `noWallet`, `disconnected`, `connecting`, `signingIn`, `connected`, `error`, and `wallet_locked` handling) with **Disconnect** / **Sign out**.
 - **Streaming Chat Experience**
   - Powered by `useAiChat` with live streaming, **Stop**, **Reset**, `dropFailedTurn()` recovery, structured refusal/error display, and guard `blocked` notices.
+  - Formatted Markdown answers powered by TensorPass's own **`<AnswerText>`** (`@tensorpass/aiconnect-react/parts`) — headings, lists, tables, language-labeled code blocks with built-in **Copy code** buttons, guard-filtered links via `chat.linkAllowed`, plus a **Copy** button under each reply.
   - Expandable inline **MCP tool-activity chips** showing the exact JSON arguments and tool outputs for every call.
 - **Real MCP Server (`/api/mcp`)**
   - Stateless Streamable HTTP endpoint exposing 3 read-only, Zod-validated documentation tools with `readOnlyHint: true`.
@@ -36,7 +37,8 @@ Built for the **TensorPass Solutions Engineer** application to demonstrate real-
   - 5 categories and 10 realistic developer guides for the sample **PulseCloud API**.
   - Slide-over **Docs Drawer** with instant weighted keyword search, full guide reader, and one-click **"Ask DocuMate about this guide"**.
 - **Responsive Linear/Vercel-Style UI**
-  - Clean dark theme, persistent `localStorage` conversation history, suggested starter prompts, mobile slide-over sidebar, and keyboard accessibility (`Enter` to send, `Shift+Enter` newline, `Escape` to close drawers, `focus-visible` rings).
+  - Clean **Light / Dark theme toggle** (persisted in `localStorage` with a zero-flash bootstrap script) synced with TensorPass's `data-aic-theme` so the built-in **Connect AI** button and modal match the active theme, plus softened typography overrides.
+  - Pinned sidebar, top header, and composer with independent message/history scrolling, persistent `localStorage` conversation history, suggested starter prompts, mobile slide-over sidebar, and keyboard accessibility (`Enter` to send, `Shift+Enter` newline, `Escape` to close drawers, `focus-visible` rings).
 
 ---
 
@@ -153,8 +155,9 @@ src/
 │   ├── sidebar.tsx             # Navigation, history, docs trigger, live connection card
 │   ├── connection-status.tsx   # ConnectionPill + ConnectionSidebarCard + ConnectButton
 │   ├── chat-workspace.tsx      # Messages, tool-activity chips, banners, composer
-│   ├── docs-drawer.tsx         # Live searchable docs browser + full guide reader
-│   └── empty-state.tsx         # Welcome screen + suggested documentation prompts
+│   ├── docs-drawer.tsx         # Live searchable docs browser + Markdown guide reader
+│   ├── empty-state.tsx         # Welcome screen + suggested documentation prompts
+│   └── theme-toggle.tsx        # Light/Dark toggle synced with data-aic-theme
 ├── lib/
 │   ├── aiconnect-client.ts     # Singleton AiConnect({ siteKey?, signInCallback: '/callback' })
 │   ├── mcp-client.ts           # Singleton McpToolSource('/api/mcp', 'documate')
@@ -199,7 +202,7 @@ src/
   - `get_document` returns full content for valid slugs and structured `Tool error` for invalid slugs.
   - Cross-origin `POST` (`Origin: https://evil.example`) returns `403`.
   - `GET /api/mcp` returns `405`.
-- **Live end-to-end test:** Verified with the real TensorPass AI Wallet Chrome extension connected to a user's AI account on `http://localhost:3000` (streaming response + live `/api/mcp` tool invocations).
+- **Live end-to-end test:** Verified with the real TensorPass AI Wallet Chrome extension connected to **Gemini** (`gemini-helium-high`) on `http://localhost:3000` (streaming formatted Markdown response + live `/api/mcp` tool invocations citing `webhook-signatures` and `webhook-retries`).
 
 ---
 
